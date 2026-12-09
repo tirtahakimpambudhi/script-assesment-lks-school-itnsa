@@ -24,7 +24,7 @@ listen_tcp() { ss -ltnH | awk "{print \$4}" | grep -Eq ":$1\$"; }
 listen_udp() { ss -lunH | awk "{print \$5\" \"\$4}" | grep -Eq ":$1( |\$)"; }
 [[ $EUID -eq 0 ]] || echo "PERINGATAN: jalankan sebagai root agar semua pengujian akurat."
 
-WAN_IF="${WAN_IF:-ens33}"; DMZ_IF="${DMZ_IF:-ens34}"; INT_IF="${INT_IF:-ens35}"
+WAN_IF="${WAN_IF:-ens33}"; DMZ_IF="${DMZ_IF:-ens37}"; INT_IF="${INT_IF:-ens38}"
 RS="$(nft -nn list ruleset 2>/dev/null)"
 
 # kirim 6 request ke HAProxy untuk uji round-robin
